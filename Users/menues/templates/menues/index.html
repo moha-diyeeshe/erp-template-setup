@@ -1,0 +1,504 @@
+{% extends "base.html"%}
+
+{%load static %}
+
+{%block title %} User management {%endblock%}
+
+{% block css %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+ <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.bootstrap5.min.css">
+<link rel="stylesheet" href="{% static 'assets/libs/sweetalert2/sweetalert2.min.css' %}">
+{%endblock%}
+{%block content %}
+
+
+<div class="container-fluid">
+
+    <!-- PAGE-HEADER -->
+    <div class="page-header">
+      <h1 class="page-title my-auto">Data Tables</h1>
+      <div class="page-header-bredcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item">
+            <a href="javascript:void(0);"><svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z"></path><path d="M7 10.19V18h2v-6h6v6h2v-7.81l-5-4.5z" opacity=".3"></path></svg>
+             <span class="breadcrumb-icon"> Home</span>
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a href="javascript:void(0);">Tables</a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">Data Tables</li>
+        </ol>
+      </div>
+    </div>
+    <!-- PAGE-HEADER END -->
+
+
+    <div class="alert alert-solid-secondary alert-dismissible fs-15 fade show mb-4">
+        We Placed <strong class="text-fixed-black">Datatables</strong> only in this page by using <strong class="text-fixed-black">jquery</strong> cdn link.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            <i class="bi bi-x"></i>
+        </button>
+    </div>
+
+
+
+    
+
+
+
+    
+    
+
+    
+    
+
+    <!-- Start:: row-7 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <!-- Title on the Left -->
+                    <h5 class="card-title mb-0">Scroll Vertical</h5>
+                
+                    <!-- Buttons Group on the Right -->
+                    <div class="d-flex align-items-center">
+                        <!-- Show Filter Button -->
+                        <a data-bs-toggle="collapse" href="#collapseProduct" role="button" aria-expanded="false" aria-controls="collapseProduct" class="btn btn-secondary btn-sm me-2">
+                            <i class="bi bi-funnel"></i> Filter
+                        </a>
+                
+                        <!-- Add Product Button -->
+                        <!-- <a class="btn btn-primary btn-sm me-2"  href="#">
+                            <i class="fa fa-plus"></i> Add Product
+                        </a> -->
+                
+                        <!-- Button and Options Dropdown -->
+                        <div class="btn-group">
+                            {% if perms.Users.add_menues %}
+                            <button type="button" id="addMenu" class="btn btn-primary btn-sm">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                            {%endif%}
+                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="visually-hidden">Options</span>
+                                <a href="javascript:0">More Action</a>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="javascript:void(0);"><i class="fe fe-eye me-2"></i> View</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);"><i class="fe fe-share me-2"></i> Send</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);"><i class="fe fe-edit me-2"></i> Edit</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);"><i class="fe fe-trash me-2"></i> Delete</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <!-- Filter Section -->
+                <div class="collapse" id="collapseProduct">
+                    <div class="card-body">
+                        <div class="row row-cols-xl-5 row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-2 g-3">
+                            <!-- Product Filter -->
+                            <div class="col">
+                                <select class="form-select" aria-label="Choose Product">
+                                    <option selected="">Choose Product</option>
+                                    <option value="1">Apple iphone 13 Pro</option>
+                                    <option value="2">Wood Chair</option>
+                                    <option value="3">M185 Compact Wireless Mouse</option>
+                                </select>
+                            </div>
+                            <!-- Category Filter -->
+                            <div class="col">
+                                <select class="form-select" aria-label="Choose Category">
+                                    <option selected="">Choose Category</option>
+                                    <option value="1">Furniture</option>
+                                    <option value="2">Smart Gadgets</option>
+                                    <option value="3">Electrics</option>
+                                </select>
+                            </div>
+                            <!-- Sub Category Filter -->
+                            <div class="col">
+                                <select class="form-select" aria-label="Choose Sub Category">
+                                    <option selected="">Choose Sub Category</option>
+                                    <option value="1">Smart Phones</option>
+                                    <option value="2">Smart Watches</option>
+                                    <option value="3">Wireless Headphone</option>
+                                </select>
+                            </div>
+                            <!-- Status Filter -->
+                            <div class="col">
+                                <select class="form-select" aria-label="Choose Status">
+                                    <option selected="">Status</option>
+                                    <option value="1">Sold Out</option>
+                                    <option value="2">In Stock</option>
+                                    <option value="3">Pre Order</option>
+                                    <option value="4">Limited Stock</option>
+                                </select>
+                            </div>
+                            <!-- Price Filter -->
+                            <div class="col">
+                                <select class="form-select" aria-label="Choose Price">
+                                    <option selected="">Price</option>
+                                    <option value="1">56000.00</option>
+                                    <option value="2">19000.00</option>
+                                    <option value="3">10000.00</option>
+                                    <option value="4">15000.00</option>
+                                    <option value="5">99000.00</option>
+                                </select>
+                            </div>
+                            <!-- Start Date Filter -->
+                            <div class="col">
+                                <label for="start-date" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="start-date" aria-label="Start Date">
+                            </div>
+                            <!-- End Date Filter -->
+                            <div class="col">
+                                <label for="end-date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end-date" aria-label="End Date">
+                            </div>
+                        </div>
+                    </div>
+                </div>  
+
+                <div class="card-body">
+                    <table id="sidebarTable" class="table table-bordered text-nowrap w-100">
+                        <thead>
+                            <tr>
+                                <!-- <th scope="col">
+                                    <input type="checkbox" id="select-all">
+                                </th> -->
+                                <th scope="row">Title</th>
+                                <th scope="row">Icon </th>
+                                <th scope="row"> Url</th>
+                                <th scope="row">Parent</th>
+                                <th scope="row">Order</th>
+                                <th scope="row">Content type</th>
+                                <th scope="row">Created Date</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                               
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End:: row-7 -->
+</div>
+
+
+
+
+
+<!-- Modal for Adding/Editing Menu Items -->
+<div class="modal fade" id="menuModal" tabindex="-1" role="dialog" aria-labelledby="menuModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="menuModalLabel">Edit Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="menuForm">
+                {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="icon_name" class="form-label">Icon Name</label>
+                        <input type="text" class="form-control" id="icon_name" name="icon_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="url" class="form-label">URL</label>
+                        <input type="text" class="form-control" id="url" name="url" required>
+                    </div>
+                    <div class="mb-3">
+                      <label for="parent_id" class="form-label">Parent ID</label>
+                      <select class="form-control" id="parent_id" name="parent_id">
+                          <!-- Options will be dynamically populated here -->
+                      </select>
+                  </div> 
+                    <div class="mb-3">
+                      <label for="content_type" class="form-label">Content Type</label>
+                      <select class="form-control" id="content_type" name="content_type">
+                          <!-- Options will be dynamically populated here -->
+                      </select>
+                  </div>                             
+                    <div class="mb-3">
+                        <label for="order" class="form-label">Order</label>
+                        <input type="number" class="form-control" id="order" name="order">
+                    </div>
+                    <input type="hidden" id="menuId" name="menuId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="saveButton">Save changes</button>
+  
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+
+
+
+{%endblock%}
+
+
+{% block scripts %}
+<!-- Load jQuery first -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Datatables JS and its extensions -->
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.6/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- Internal Datatables JS -->
+<script src="{% static 'assets/libs/sweetalert2/sweetalert2.min.js' %}"></script>
+<script src="{% static 'assets/js/sweet-alerts.js' %}"></script>
+<script src="{% static 'assets/js/custom.js' %}"></script>
+<script src="{% static 'assets/js/validation.js' %}"></script>
+<script src="{% static 'assets/scripts/user_scripts.js' %}"></script>
+
+
+<script>
+   $(document).ready(function() {
+
+
+    
+    $('#sidebarTable').DataTable({
+        scrollY: '250',
+        scrollCollapse: true,
+        paging: true,
+        scrollX: true,
+        responsive: true,
+        dom: 'liBfrtip', // Bfrtip
+        lengthMenu: [[10, 50, 100, 150, 1000, 5000, 10000, 15000, -1], [10, 50, 100, 150, 1000, 5000, 10000, 15000, "All"]],
+        language: {
+            searchPlaceholder: 'Search...',
+            sSearch: '',
+        },
+        ajax: {
+            url: "/menues/list/",
+            type: "GET",
+            "data": function (d) {
+        d.parent_id = $('#parentfilter').val(); // Include parent_id in the AJAX request
+    },
+            dataSrc: "data"
+        },
+        columns: [
+            { data: 'title' },
+            { data: 'icon_name' },
+            { data: 'url' },
+            { data: 'parent_id__title' },
+            { data: 'order' },
+            { data: 'content_type_id__model' },
+            {
+             data: 'created_at',
+                render: function(data, type, row) {
+                    var date = new Date(data);
+                    return date.toLocaleDateString("en-US", {
+                        year: 'numeric', month: 'long', day: 'numeric',
+                        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+                    });
+                }
+            },
+
+           
+            { data: 'id', render: function(data, type, row) {
+                return `
+
+
+                ${row.can_edit ? `<button class="btn btn-primary" onclick="editItem(${data})"><i class="fe fe-edit me-2"></i></button>` : ''}
+                  <button class="btn btn-danger" onclick="delete(${data})"><i class="fe fe-trash "></i></button>  
+                `;
+            }}
+        ],
+        buttons: [
+            'copy', 'csv', 'excelHtml5', 'pdfHtml5', 'print'
+        ]
+    });
+
+
+$('#parentfilter').change(function() {
+table.ajax.reload(null, false); // Ensure that the DataTable is reloaded using the new filter
+});
+
+
+
+$('#addMenu').on('click', function() {
+    addMenu();
+    });
+
+
+ $('#saveButton').on('click', function() {
+    saveOrUpdateMenu();
+});
+
+function populateParents() {
+    return $.get('/menues/list/', function(data) {
+        var parentSelect = $('#parent_id');
+        parentSelect.empty();
+        parentSelect.append($('<option>').val('').text('No Parent'));
+        data.forEach(function(item) {
+            parentSelect.append($('<option>').val(item.id).text(item.title));
+        });
+    });
+}
+
+function populateContentTypes() {
+    return $.get('/content_types/', function(data) {
+        var contentTypeSelect = $('#content_type');
+        contentTypeSelect.empty();
+        contentTypeSelect.append($('<option>').val('').text('No Content Type'));
+        data.forEach(function(item) {
+            contentTypeSelect.append($('<option>').val(item.id).text(item.name));
+        });
+    });
+}
+window.addMenu = function() {
+        $('#menuForm')[0].reset();  // Reset the form to clear previous entries
+        populateParents()
+        populateContentTypes()
+        $('#menuId').val('');  // Ensure no ID is set for a new creation
+        $('#menuModalLabel').text('Add New Menu');  // Change modal title
+        $('#menuModal').modal('show');  // Show the modal
+    };
+
+
+
+
+    // Function to handle Edit Menu
+    window.editItem = function(id) {
+        $.ajax({
+            url: `/menues/edit/${id}`,
+            type: 'GET',
+            success: function(data) {
+                if(data.error) {
+                    Swal.fire('Error', data.error, 'error');
+                } else {
+                    // Asynchronously populate parents and content types and then set their values
+                    $.when(populateParents(), populateContentTypes()).done(function() {
+                        $('#title').val(data.title);
+                        $('#icon_name').val(data.icon_name);
+                        $('#url').val(data.url);
+                        // Ensure dropdowns are populated before setting their values
+                        $('#parent_id').val(data.parent).trigger('change');
+                        $('#content_type').val(data.content_type).trigger('change');
+                        $('#order').val(data.order);
+                        $('#menuId').val(data.id);
+                        $('#menuModalLabel').text('Edit Menu');
+                        $('#menuModal').modal('show');
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                Swal.fire('Error', 'Failed to fetch menu details: ' + xhr.responseText, 'error');
+            }
+        });
+    };
+
+    window.deleteItem = function(id) {
+Swal2.fire({
+    title: 'Are you sure?',
+    text: "This action cannot be undone!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, delete it!'
+}).then((result) => {
+    if (result.isConfirmed) {
+        $.ajax({
+            url: `/menues/delete/${id}/`, // Make sure this URL is correct and expects a POST request
+            type: 'POST',
+            success: function(response) {
+                // Assume response is successful and the server sends back a positive confirmation
+                table.ajax.reload(null, false); // Reloads the data table, setting to false to stay on the current page number
+                Swal.fire('Deleted!', 'Menu has been deleted.', 'success');
+            },
+            error: function(xhr, ajaxOptions, thrownError) {
+                // Handle errors here
+                if (xhr && xhr.responseJSON && xhr.responseJSON.error) {
+                    Swal.fire('Error!', xhr.responseJSON.error, 'error');
+                } else {
+                    Swal.fire('Error!', 'Something went wrong, please try again.', 'error');
+                }
+            }
+        });
+    }
+});
+};
+
+
+
+
+
+
+
+function saveOrUpdateMenu() {
+  event.preventDefault(); 
+  var id = $('#menuId').val(); // Check if this is set to determine add or edit
+  var url = id ? `/menues/edit/${id}/` : '/menues/add/'; // Determine the URL based on the id
+  var formData = {
+      menuId: id,
+      title: $('#title').val(),
+      icon_name: $('#icon_name').val(),
+      url: $('#url').val(),
+      parent_id: $('#parent_id').val(),
+      order: $('#order').val(),
+  };
+  console.log(formData)
+
+  $.ajax({
+      url: url,
+      method: 'POST',
+      data: formData,
+      success: function(response) {
+          $('#menuModal').modal('hide');
+          $('#sidebarTable').DataTable().ajax.reload();
+          Swal.fire({
+              icon: 'success',
+              title: id ? 'Updated' : 'Added',
+              text: id ? 'Menu item updated successfully!' : 'New menu item created successfully!'
+          });
+      },
+      error: function(xhr, status, error) {
+          Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: 'Failed to ' + (id ? 'update' : 'add') + ' menu item: ' + xhr.responseText
+          });
+      }
+  });
+}
+
+
+});
+
+
+
+
+
+</script>
+
+
+
+{%endblock%}

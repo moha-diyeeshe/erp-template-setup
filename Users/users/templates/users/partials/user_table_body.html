@@ -1,0 +1,24 @@
+{% for user in users_data %}
+<tr>
+    <td>{{ user.username }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.first_name }}</td>
+    <td>{{ user.last_name }}</td>
+    <td>
+        {% if user.can_edit %}
+        <button 
+        class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#userEditModal" 
+        hx-get="/get_user/{{ user.id }}/" 
+        hx-target="#editUserForm"
+        hx-trigger="click">
+        Edit
+    </button>        
+    {% endif %}
+        {% if user.can_delete %}
+        <a href="{% url 'delete_user' user.id %}" class="btn btn-danger btn-sm">Delete</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}

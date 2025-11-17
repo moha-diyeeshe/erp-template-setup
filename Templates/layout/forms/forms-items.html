@@ -1,0 +1,175 @@
+{% extends "base.html"%}
+
+{%load static %}
+
+{%block title %} User management {%endblock%}
+
+{% block css %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+ <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.bootstrap5.min.css">
+<link rel="stylesheet" href="{% static 'assets/libs/sweetalert2/sweetalert2.min.css' %}">
+{%endblock%}
+{%block content %}
+
+
+
+
+      
+    <div class="row my-2">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Create Invoice</div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-end">
+            <a class="btn btn-danger m-1" href="javascript:void(0)">Cancel</a></div>
+            <div class="table-responsive">
+              <table class="table nowrap text-nowrap border mt-4">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">PRODUCT</th>
+                    <th scope="col" class="w-40">DESCRIPTION</th>
+                    <th scope="col">QNTY</th>
+                    <th scope="col">UNIT PRICE</th>
+                    <th scope="col">AMOUNT</th>
+                    <th scope="col">ACTION</th>
+                  </tr>
+                </thead>
+                <tbody class="invoice-body" id="invoice-body">
+                  <!-- Rows will be dynamically added here -->
+                  <tr class="invoice-list">
+                    <td class="row-number">1</td>
+                    <td>
+                      <input
+                        class="form-control"
+                        placeholder="Product"
+                        type="text"
+                      />
+                    </td>
+                    <td>
+                      <textarea
+                        rows="1"
+                        class="form-control"
+                        placeholder="Description"
+                      ></textarea>
+                    </td>
+                    <td>
+                      <input
+                        class="form-control"
+                        placeholder="Quantity"
+                        type="number"
+                      />
+                    </td>
+                    <td>
+                      <select class="form-control">
+                        <option value="">Select Price</option>
+                        <option value="Choice 1">Choice 1</option>
+                        <option value="Choice 2">Choice 2</option>
+                        <option value="Choice 3">Choice 3</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        class="form-control"
+                        placeholder="Amount"
+                        type="text"
+                      />
+                    </td>
+                    <td>
+                      <a
+                        href="javascript:void(0)"
+                        class="btn btn-danger btn-sm"
+                        onclick="removeInvoiceRow(this)"
+                      >
+                        <i class="fe fe-trash"></i> Remove
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-end my-2">
+              <a
+                class="invoice-add-item btn btn-light"
+                href="javascript:void(0)"
+                onclick="addInvoiceRow()"
+              >
+                <i class="fe fe-plus"></i> Add Product
+              </a>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a
+              class="btn btn-success m-1"
+              href="javascript:void(0)"
+             
+            >
+              <i class="fe fe-plus"></i> Submit
+            </a>
+         
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+{%endblock%}
+
+
+{% block scripts %}
+<script>
+    const invoiceBody = document.getElementById("invoice-body");
+
+    // Function to add a new invoice row
+    function addInvoiceRow() {
+      const newRow = document.createElement("tr");
+      newRow.className = "invoice-list";
+      newRow.innerHTML = `
+        <td class="row-number"></td>
+        <td><input class="form-control" placeholder="Product" type="text" /></td>
+        <td><textarea rows="1" class="form-control" placeholder="Description"></textarea></td>
+        <td><input class="form-control" placeholder="Quantity" type="number" /></td>
+        <td>
+          <select class="form-control">
+            <option value="">Select Price</option>
+            <option value="Choice 1">Choice 1</option>
+            <option value="Choice 2">Choice 2</option>
+            <option value="Choice 3">Choice 3</option>
+          </select>
+        </td>
+        <td><input class="form-control" placeholder="Amount" type="text" /></td>
+        <td>
+          <a href="javascript:void(0)" class="btn btn-danger btn-sm" onclick="removeInvoiceRow(this)">
+            <i class="fe fe-trash"></i> Remove
+          </a>
+        </td>
+      `;
+
+      invoiceBody.appendChild(newRow);
+      updateRowNumbers();
+    }
+
+    // Function to remove a row
+    function removeInvoiceRow(button) {
+      button.closest("tr").remove();
+      updateRowNumbers();
+    }
+
+    // Function to update row numbers dynamically
+    function updateRowNumbers() {
+      const rows = document.querySelectorAll(".invoice-body .invoice-list");
+      rows.forEach((row, index) => {
+        row.querySelector(".row-number").innerText = index + 1;
+      });
+    }
+
+    // Initial row numbering
+    updateRowNumbers();
+  </script>
+{%endblock%}

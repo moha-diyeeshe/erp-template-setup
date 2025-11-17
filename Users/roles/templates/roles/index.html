@@ -1,0 +1,206 @@
+{% extends "base.html"%}
+
+{%load static %}
+
+{%block title %} User management {%endblock%}
+
+{% block css %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+ <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.bootstrap5.min.css">
+<link rel="stylesheet" href="{% static 'assets/libs/sweetalert2/sweetalert2.min.css' %}">
+{%endblock%}
+{%block content %}
+
+
+<div class="container-fluid">
+
+    <!-- PAGE-HEADER -->
+    <div class="page-header">
+      <h1 class="page-title my-auto">Data Tables</h1>
+      <div class="page-header-bredcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item">
+            <a href="javascript:void(0);"><svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z"></path><path d="M7 10.19V18h2v-6h6v6h2v-7.81l-5-4.5z" opacity=".3"></path></svg>
+             <span class="breadcrumb-icon"> Home</span>
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a href="javascript:void(0);">Tables</a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">Data Tables</li>
+        </ol>
+      </div>
+    </div>
+    <!-- PAGE-HEADER END -->
+
+
+    <div class="alert alert-solid-secondary alert-dismissible fs-15 fade show mb-4">
+        We Placed <strong class="text-fixed-black">Datatables</strong> only in this page by using <strong class="text-fixed-black">jquery</strong> cdn link.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            <i class="bi bi-x"></i>
+        </button>
+    </div>
+
+
+
+    
+
+
+
+    
+    
+
+    
+    
+
+    <!-- Start:: row-7 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <!-- Title on the Left -->
+                    <h5 class="card-title mb-0">Roles Management</h5>
+                
+                    <!-- Buttons Group on the Right -->
+                    <div class="d-flex align-items-center">
+                        <!-- Show Filter Button -->
+                        
+                
+                        <!-- Add Product Button -->
+                        <!-- <a class="btn btn-primary btn-sm me-2"  href="#">
+                            <i class="fa fa-plus"></i> Add Product
+                        </a> -->
+                
+                        <!-- Button and Options Dropdown -->
+                        <div class="btn-group">
+                            <button type="button" id="addGroup" class="btn btn-primary btn-sm" ">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                
+                 
+
+                <div class="card-body">
+                    <table id="roleGroupTable" class="table table-bordered text-nowrap w-100">
+                        <thead>
+                            <tr>
+                                <!-- <th scope="col">
+                                    <input type="checkbox" id="select-all">
+                                </th> -->
+                                <th scope="row">Name</th>
+                                
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                               
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End:: row-7 -->
+</div>
+
+
+
+
+
+<!-- Modal for Adding/Editing Menu Items -->
+<div class="modal fade" id="groupModal" tabindex="-1" role="dialog" aria-labelledby="menuModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="menuModalLabel">Edit Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="menuForm">
+                {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    
+                    <input type="hidden" id="groupId" name="GroupId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="saveGroup">Save changes</button>
+  
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <div class="modal fade" id="permissionsModal" tabindex="-1" aria-labelledby="permissionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="permissionsModalLabel">Manage Permissions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="searchPermission" class="form-control mb-3" placeholder="Search permissions...">
+                <div id="permissionsContainer" class="row"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="savePermissionsButton">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+{%endblock%}
+
+
+{% block scripts %}
+<!-- Load jQuery first -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Datatables JS and its extensions -->
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.6/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- Internal Datatables JS -->
+<script src="{% static 'assets/libs/sweetalert2/sweetalert2.min.js' %}"></script>
+<script src="{% static 'assets/js/sweet-alerts.js' %}"></script>
+<script src="{% static 'assets/js/custom.js' %}"></script>
+<script src="{% static 'assets/js/validation.js' %}"></script>
+<script src="{% static 'assets/scripts/user_scripts.js' %}"></script>
+
+<script src="{% static 'assets/scripts/group_scripts.js' %}"></script>
+
+
+{%endblock%}
